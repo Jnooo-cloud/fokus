@@ -17,7 +17,7 @@ English and German, follows your Mac's language.
 3. System Settings → Privacy & Security → scroll down → next to "Fokus was blocked", click "Open Anyway".
 4. Onboarding walks you through the browser permission, your first block list and launch at login.
 
-Requires macOS 15 or later. Installed apps check for updates every 6 hours and install them with one click. Every update is signed, and the app rejects archives that don't match the key built into it.
+Requires macOS 15 or later. One download for Apple Silicon and Intel Macs. Installed apps check for updates every 6 hours and install them with one click. Every update is signed, and the app rejects archives that don't match the key built into it.
 
 ## Features
 
@@ -101,7 +101,7 @@ Fokus reads the active tab's address through AppleScript (with your permission) 
 - Blocking works while Fokus is running. Firefox can only be blocked as a whole app.
 - A network filter that covers every browser exists in the code, but it needs a paid Apple Developer account and is off in this version.
 - An admin who really wants to can get around it. Fokus is meant to add friction, not to be a prison.
-- Tested on Apple Silicon with macOS 27 and Chrome. Safari and Edge are supported but less tested.
+- Tested on Apple Silicon with macOS 27 and Chrome. Safari and Edge are supported but less tested. The Intel build is only checked under Rosetta, not on a real Intel Mac.
 
 ## Build from source
 

@@ -15,12 +15,15 @@ out=dist/$version
 mkdir -p "$out"
 
 public_key=$(swift scripts/update-key.swift public)
-swift build -c release --product Fokus
-swift build -c release --product fokus-mcp
+# Universal: one app for Apple Silicon and Intel Macs.
+arch=(--arch arm64 --arch x86_64)
+swift build -c release $arch --product Fokus
+swift build -c release $arch --product fokus-mcp
+bin=$(swift build -c release $arch --show-bin-path)
 
 app=$out/Fokus.app
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp .build/release/Fokus .build/release/fokus-mcp "$app/Contents/MacOS/"
+cp "$bin/Fokus" "$bin/fokus-mcp" "$app/Contents/MacOS/"
 cp Resources/Blocked.html LICENSE "$app/Contents/Resources/"
 cp Resources/Zone.icns "$app/Contents/Resources/Fokus.icns"
 # The browser permission prompt shows this text in the Mac's language.
